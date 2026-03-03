@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Türkan için... 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:     #f2a7b0;
+      --blush:    #fce4ec;
+      --cream:    #fffafb;
+      --text:     #5c3d44;
+      --light-text: #a07880;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+      min-height: 100vh;
+      font-family: 'Caveat', cursive;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── ARKA PLAN PARILTILARI ── */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10 L52 48 L90 50 L52 52 L50 90 L48 52 L10 50 L48 48 Z' fill='%23f2a7b0' fill-opacity='0.12'/%3E%3C/svg%3E");
+      z-index: -1;
+      animation: drift 25s linear infinite;
+    }
+    @keyframes drift { from { background-position: 0 0; } to { background-position: 150px 150px; } }
+
+    /* ── GİRİŞ EKRANI (DÜZELTİLDİ) ── */
+    #intro {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle, #fffbfd 0%, #fce4ec 100%);
+      z-index: 999; display: flex; align-items: center; justify-content: center;
+      transition: opacity 1s ease;
+    }
+    #intro.hide { opacity: 0; pointer-events: none; }
+    
+    #intro-inner { text-align: center; padding: 20px; width: 100%; max-width: 800px; }
+    #intro-heart { font-size: 5rem; margin-bottom: 30px; display: block; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    #intro-text { 
+      font-family: 'Playfair Display', serif; 
+      font-style: italic; 
+      font-size: 1.8rem; 
+      line-height: 2.8; 
+      letter-spacing: 1px; /* Harf boşluğu eklendi */
+      min-height: 180px;
+    }
+    .intro-line { display: block; margin-bottom: 25px; } 
+    .letter { 
+      display: inline-block; 
+      opacity: 0; 
+      transform: translateY(10px); 
+      animation: charFade 0.5s forwards; 
+      margin-right: 2px; /* Harfler arası net boşluk */
+    }
+    @keyframes charFade { to { opacity: 1; transform: translateY(0); } }
+
+    #intro-btn { 
+      margin-top: 50px; 
+      opacity: 0; 
+      padding: 14px 45px; 
+      background: white; 
+      border: 2.5px solid var(--rose); 
+      border-radius: 50px; 
+      color: var(--rose); 
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(242, 167, 176, 0.3);
+    }
+    #intro-btn.visible { opacity: 1; }
+    #intro-btn:hover { background: var(--rose); color: white; transform: scale(1.05); }
+
+    /* ── HEADER & SAYAÇ ── */
+    header { text-align: center; padding: 60px 20px 20px; }
+    header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px; }
+    
+    .timer-section {
+      text-align: center; margin: 20px auto;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 25px; border-radius: 25px; max-width: 550px;
+      backdrop-filter: blur(10px); border: 1px solid white;
+    }
+    #timer { font-size: 1.8rem; color: var(--rose); font-weight: bold; margin-top: 10px; }
+
+    /* ── SPOTIFY ── */
+    .spotify-section { display: flex; justify-content: center; margin: 30px 0; padding: 0 20px; }
+    .spotify-wrapper { width: 100%; max-width: 450px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+    /* ── GALERİ ── */
+    .gallery-section { padding: 40px 20px; }
+    .polaroid-scatter { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1100px; margin: 0 auto; }
+    .polaroid { background: white; padding: 12px 12px 45px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); position: relative; }
+    .polaroid img { width: 220px; height: 220px; object-fit: cover; display: block; }
+    .polaroid .caption { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 1.3rem; color: var(--light-text); }
+
+    /* ── SENİ NEDEN SEVİYORUM ── */
+    .reasons-section {
+      max-width: 700px; margin: 80px auto; padding: 50px 30px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50px; border: 1px solid white;
+    }
+    .reasons-section h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 40px; color: var(--rose); font-size: 2.2rem; }
+    .reason-item {
+      padding: 18px; border-bottom: 1px solid rgba(242, 167, 176, 0.2);
+      font-size: 1.4rem; display: flex; align-items: flex-start;
+      transition: 0.4s; line-height: 1.4;
+    }
+    .reason-item:last-child { border-bottom: none; }
+    .reason-item::before { content: "❤"; margin-right: 15px; color: var(--rose); font-size: 1rem; margin-top: 5px; }
+    .reason-item:hover { transform: scale(1.02); color: var(--rose); }
+
+    .petal { position: fixed; pointer-events: none; animation: fall linear infinite; z-index: 100; }
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    footer { text-align: center; padding: 60px; font-size: 1.4rem; color: var(--rose); opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<div id="intro">
+  <div id="intro-inner">
+    <div id="intro-heart">💔</div>
+    <div id="intro-text"></div>
+    <button id="intro-btn" onclick="closeIntro()">devam et 🌸</button>
+  </div>
+</div>
+
+<div id="petals"></div>
+
+<header>
+  <h1>Türkancım Canım Sevgilim</h1>
+  <p class="subtitle">seninle her an bir mucize ✿</p>
+</header>
+
+<div class="timer-section">
+  <p style="font-size: 1.4rem; color: var(--light-text);">Hayatımdaki en güzel serüven başlayalı...</p>
+  <div id="timer">Yükleniyor...</div>
+</div>
+
+<div class="spotify-section">
+  <div class="spotify-wrapper">
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4N4eLn3pJA2HHeG2rKySL2?utm_source=generator" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+</div>
+
+<section class="gallery-section">
+  <div class="polaroid-scatter">
+    <div class="polaroid" style="transform: rotate(-3deg);"><img src="foto1.jpg"><span class="caption">sen en sevdiğimsin 💍</span></div>
+    <div class="polaroid" style="transform: rotate(2deg);"><img src="foto2.jpg"><span class="caption">sen huzur bulduğumsun ☁️</span></div>
+    <div class="polaroid" style="transform: rotate(-1.5deg);"><img src="foto3.jpg"><span class="caption">sen bana iyi gelensin ✨</span></div>
+    <div class="polaroid" style="transform: rotate(3deg);"><img src="foto4.jpg"><span class="caption">sen vazgeçmeyeceğimsin 🔒</span></div>
+    <div class="polaroid" style="transform: rotate(-2deg);"><img src="foto5.jpg"><span class="caption">sen benimsin 🫂</span></div>
+    <div class="polaroid" style="transform: rotate(1.5deg);"><img src="foto6.jpg"><span class="caption">sen geleceğimsin 🕊️</span></div>
+  </div>
+</section>
+
+<section class="reasons-section">
+  <h2>Seni Neden Bu Kadar Çok Seviyorum? ♥</h2>
+  <div class="reason-item">Varlığınla en karanlık günlerimi bile güneşli bir bahar sabahına çevirdiğin için...</div>
+  <div class="reason-item">Gözlerine baktığımda sadece bugünü değil, bütün geleceğimi o ışıltıda görebildiğim için...</div>
+  <div class="reason-item">Sanki ruhumun eksik parçasını sende bulmuşum gibi hissettirdiğin için...</div>
+  <div class="reason-item">Yanında en saf, en çocuksu ve en savunmasız halimle, korkmadan kendim olabildiğim için...</div>
+  <div class="reason-item">Sesindeki o huzur veren tınıyı duyduğum an tüm dünyayı dışarıda bırakabildiğim için...</div>
+  <div class="reason-item">Hatalarımda bile elimi bırakmayıp, bana daha iyi bir insan olma gücü verdiğin için...</div>
+  <div class="reason-item">Küçük bir gülüşünle kalbimdeki tüm fırtınaları bir anda dindirebildiğin için...</div>
+  <div class="reason-item">Hayatın tüm zorluklarına rağmen içindeki o bitmeyen sevgi ve azmi hayranlıkla izlediğim için...</div>
+  <div class="reason-item">Birlikte sustuğumuz anlarda bile kalplerimizin konuştuğunu hissettiğim için...</div>
+  <div class="reason-item">Ve en önemlisi; sadece sen olduğun için, her şeyinle seni çok seviyorum.</div>
+</section>
+
+<footer>Seni çok seviyorum bir tanem...</footer>
+
+<script>
+  // SAYAÇ
+  const startDate = new Date("July 25, 2025 00:00:00").getTime();
+  setInterval(() => {
+    const diff = new Date().getTime() - startDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById("timer").innerHTML = `${days} gün, ${hours} saat, ${mins} dk, ${secs} sn`;
+  }, 1000);
+
+  // INTRO METNİ (Harf boşluğu iyileştirildi)
+  const lines = ["seni üzdüğüm için özür dilerim...", "seni her şeyden çok seviyorum. 🌸"];
+  const textEl = document.getElementById('intro-text');
+  
+  function typeLines() {
+    let lineIdx = 0;
+    function printLine() {
+      if (lineIdx >= lines.length) {
+        document.getElementById('intro-heart').textContent = '❤️';
+        setTimeout(() => document.getElementById('intro-btn').classList.add('visible'), 500);
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'intro-line';
+      textEl.appendChild(span);
+      let charIdx = 0;
+      const chars = [...lines[lineIdx]];
+      function printChar() {
+        if (charIdx >= chars.length) { lineIdx++; setTimeout(printLine, 700); return; }
+        const charSpan = document.createElement('span');
+        charSpan.className = 'letter';
+        charSpan.textContent = chars[charIdx];
+        span.appendChild(charSpan);
+        charIdx++;
+        setTimeout(printChar, 60);
+      }
+      printChar();
+    }
+    setTimeout(printLine, 800);
+  }
+  typeLines();
+
+  function closeIntro() { document.getElementById('intro').classList.add('hide'); }
+
+  // YAPRAKLAR
+  const emojis = ['🌸','🌷','✨','💖'];
+  setInterval(() => {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = Math.random() * 15 + 15 + 'px';
+    p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    document.getElementById('petals').appendChild(p);
+    setTimeout(() => p.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
